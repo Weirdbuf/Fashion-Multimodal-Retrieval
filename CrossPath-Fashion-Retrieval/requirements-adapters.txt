@@ -1,0 +1,3 @@
+# Install each upstream model in its own supported environment.
+# Its source repository remains an external --repo-src/--fashionmv-repo input.
+Pillow>=10

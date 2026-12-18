@@ -1,0 +1,13 @@
+# Versions verified in the server evaluation environment.
+torch==2.0.0
+torchvision==0.15.1
+opencv-python-headless>=4.8,<4.9
+transformers==4.26.1
+timm==0.4.12
+numpy>=1.23,<2
+h5py>=3.4,<4
+Pillow>=9,<11
+ruamel.yaml>=0.17,<0.18
+ujson>=5,<6
+nltk>=3.6,<4
+tqdm>=4

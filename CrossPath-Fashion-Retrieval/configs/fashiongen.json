@@ -1,0 +1,16 @@
+{
+  "dataset": "fashiongen",
+  "cutoffs": [1, 5, 10],
+  "alpha_grid": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0],
+  "branches": ["X->S00", "X->S11"],
+  "correction_path": "joint",
+  "exclude_source": false,
+  "widths": [128, 256],
+  "epochs": 3,
+  "batch_records": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "grad_clip": 1.0,
+  "regression_cost": 2.0,
+  "seed": 20260820
+}

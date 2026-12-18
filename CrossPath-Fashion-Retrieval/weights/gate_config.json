@@ -1,0 +1,32 @@
+{
+  "embedding_dim": 1024,
+  "num_actions": 17,
+  "endpoint_count": 3,
+  "hidden_width": 128,
+  "checkpoint": "gate_width128.pt",
+  "cutoffs": [
+    1,
+    5,
+    10
+  ],
+  "threshold": 0.0004123300313949585,
+  "regression_cost": 2.0,
+  "seed": 20260820,
+  "percentile_feature_order": [
+    "S00",
+    "S11",
+    "X"
+  ],
+  "semantic_endpoint": 0,
+  "alpha_grid": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ]
+}

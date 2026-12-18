@@ -1,0 +1,8 @@
+{
+  "dataset": "fashioniq",
+  "ranking_policy": "fixed_cross_mean",
+  "exclude_source": true,
+  "gallery_protocol": "val-split",
+  "categories": ["dress", "shirt", "toptee"],
+  "adaptive_gate": false
+}
