@@ -60,9 +60,12 @@ ViT 不同层级的视觉特征通过交叉注意力与文本词元交互，文�
 
 ### 数据集
 
-该方法使用 FashionGen 的图像与商品描述配对数据。训练集和验证集的 HDF5 文件可从数据集社区镜像获取。 [FashionGen 社区镜像](https://huggingface.co/datasets/hieupth/fashiongen/tree/main)
+- **FashionGen** 用于训练和评估基于 FashionSAP 的双向检索模型。图像与商品描述配对的训练集和验证集 HDF5 文件可从 [FashionGen 社区镜像](https://huggingface.co/datasets/hieupth/fashiongen/tree/main) 下载。
+- **DeepFashion-MultiModal** 用于比较不同视觉层级组合在全库检索（Full）中的表现。实验采用 CLIP ViT-B/16 作为基础模型。图像和文本描述可从[官方项目下载页](https://github.com/yumingj/DeepFashion-MultiModal#download-links)获取，使用时请遵守[数据集许可](https://github.com/yumingj/DeepFashion-MultiModal/blob/main/LICENSE)。
 
-### 实验流程
+DeepFashion-MultiModal 实验采用自定义划分。剔除空描述后，将服饰 ID 相同或文本描述在转为小写并合并多余空格后相同的样本划入同一组，再按组划分训练集、验证集和测试集，分别包含 33,092、5,530 和 3,915 张图像。图搜文时，每张测试图像在 3,850 条去重描述中检索。文搜图时，每条描述在全部 3,915 张测试图像中检索，任一对应图像进入前 K 名即计为命中。
+
+### FashionGen 实验流程
 
 1. **准备数据。** 从 FashionGen HDF5 文件构建商品和图像元数据。
 2. **训练匹配模型。** 初始化编码器，使用匹配和对齐目标训练模型。
@@ -70,7 +73,7 @@ ViT 不同层级的视觉特征通过交叉注意力与文本词元交互，文�
 
 模型代码位于 [models/](Fashion-Multilevel-Image-Text-Matching/models/)，数据准备和实验入口位于 [scripts/](Fashion-Multilevel-Image-Text-Matching/scripts/)，配置位于 [configs/](Fashion-Multilevel-Image-Text-Matching/configs/)。
 
-### 常用命令
+### FashionGen 常用命令
 
 从仓库根目录进入图文匹配子目录，将示例中的验证集和权重路径替换为本地路径。
 
